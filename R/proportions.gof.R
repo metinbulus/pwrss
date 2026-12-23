@@ -16,13 +16,12 @@
 #' @aliases power.chisq.gof pwrss.chisq.gofit
 #'
 #'
-#' @param w       Cohen's w effect size under alternative. It can be any of
-#'                Cohen's W, Phi coefficient, or Cramer's V but degrees of
-#'                freedom should be specified accordingly. Phi coefficient is
-#'                defined as \code{sqrt(X2 / n)} and Cramer's V is defined as
-#'                \code{sqrt(X2 / (n * v))} where \code{v} is
-#'                \code{min(nrow - 1, ncol - 1)} and X2 is the chi-square
-#'                statistic.
+#' @param w       Cohen's w effect size under alternative, defined as
+#'                \code{sqrt(X2 / n)} where X2 is the chi-square statistic and
+#'                \code{n} is the total sample size. For 2 x 2 tables this
+#'                coincides with the Phi coefficient, and for 2 x k or k x 2
+#'                tables with Cramer's V; for general r x c tables with
+#'                Cramer's V, convert via \code{w = V * sqrt(min(r - 1, c - 1))}.
 #' @param null.w  Cohen's w effect size under null.
 #' @param df      integer; degrees of freedom.  Defined as (n.cells - 1) if
 #'                \code{p1} is a vector, and as (n.rows - 1) * (n.cols - 1) if

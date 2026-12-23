@@ -97,6 +97,13 @@ test_that("proportions.gof.R works", {
                  list(test = "chisq", df = mtxW$df, ncp = 11.9548133, null.ncp = 0, chisq.alpha = 9.48772904,
                       w = 0.030244765, power = 0.800734563, n = 13069))
 
+    crrPrb3 <- matrix(c(282, 206, 79, 170, 189, 87, 175, 264, 229), nrow = 3)
+    crrPrb3 <- crrPrb3 / sum(crrPrb3)
+    mtxW3 <- probs.to.w(crrPrb3, verbose = 0)
+    expect_equal(mtxW3$w, 0.2513202, tolerance = 1e-6)
+    crrRes3 <- power.chisq.gof(w = mtxW3$w, df = mtxW3$df, power = 0.80, alpha = 0.05, verbose = 0)
+    expect_equal(crrRes3$n, 189)
+
     expect_error(power.chisq.gof(w = 0.01, null.w = 0.1, df = 1, power = 0.80, alpha = 0.05, verbose = 0),
                  "`w` should be greater than or equal to `null.w`.")
     expect_error(power.chisq.gof(w = 1e-6, df = 1, power = 0.99, alpha = 1e-6),
