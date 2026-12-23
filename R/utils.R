@@ -1056,12 +1056,9 @@ marginal.probs.2x2 <- function(prob11, prob10, prob01, prob00, verbose = 1) {
 #'                         \code{0} no output is printed on the console.
 #'
 #' @return
-#'    \item{w}{Cohen's w effect size. It can be any of Cohen's W, Phi
-#'             coefficient, Cramer's V. Phi coefficient is defined as
-#'             \code{sqrt(X2 / n)} and Cramer's V is defined as
-#'             \code{sqrt(X2 / (n * v))} where \code{v} is
-#'             \code{min(nrow - 1, ncol - 1)} and X2 is the chi-square
-#'             statistic.}
+#'    \item{w}{Cohen's w effect size, defined as \code{sqrt(X2 / n)} where X2
+#'             is the chi-square statistic and \code{n} is the total sample
+#'             size.}
 #' \item{df}{degrees of freedom.}
 #'
 #' @references
@@ -1159,8 +1156,7 @@ probs.to.w <- function(prob.matrix, null.prob.matrix = NULL, verbose = 1) {
 
   df <- ifelse(is.vector(prob.matrix), length(prob.matrix) - 1, (nrow(prob.matrix) - 1) * (ncol(prob.matrix) - 1))
   chisq <- sum((prob.matrix - null.prob.matrix) ^ 2 / null.prob.matrix)
-  mdf <- ifelse(is.vector(prob.matrix), 1, min(nrow(prob.matrix) - 1, ncol(prob.matrix) - 1))
-  w <- sqrt(chisq / (sum(prob.matrix) * mdf))
+  w <- sqrt(chisq / sum(prob.matrix))
 
   if (w > 1)
     warning("w > 1 is unrealistic, please check your input.", call. = FALSE)

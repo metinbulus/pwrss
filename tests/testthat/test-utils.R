@@ -272,6 +272,12 @@ test_that("probs.to.w works", {
     crrPrb <- cbind(c(0.6759, 0.1559, 0.1281, 0.0323, 0.0078), c(0.6771, 0.1519, 0.1368, 0.0241, 0.0101))
     expect_equal(probs.to.w(crrPrb, verbose = 0),
                  list(w = 0.030220075, df = 4, prob.matrix = crrPrb, null.prob.matrix = outer(rowSums(crrPrb), colSums(crrPrb)) / sum(crrPrb)))
+    crrPrb3 <- matrix(c(282, 206, 79, 170, 189, 87, 175, 264, 229), nrow = 3)
+    crrPrb3 <- crrPrb3 / sum(crrPrb3)
+    crrNull3 <- outer(rowSums(crrPrb3), colSums(crrPrb3)) / sum(crrPrb3)
+    expect_equal(probs.to.w(crrPrb3, verbose = 0),
+                 list(w = sqrt(sum((crrPrb3 - crrNull3) ^ 2 / crrNull3)), df = 4,
+                      prob.matrix = crrPrb3, null.prob.matrix = crrNull3))
     expect_equal(capture.output(probs.to.w(c(0.28, 0.72), rep(0.5, 2))), c("   w   df ", "0.44 1.00 "))
     expect_equal(capture.output(probs.to.w(rbind(c(0.056, 0.132), c(0.944, 0.868)))), c("        w        df ", "0.1302134 1.0000000 "))
     expect_equal(capture.output(probs.to.w(cbind(c(0.6759, 0.1559, 0.1281, 0.0323, 0.0078), c(0.6771, 0.1519, 0.1368, 0.0241, 0.0101)))),

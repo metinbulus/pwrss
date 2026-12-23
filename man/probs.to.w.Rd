@@ -23,12 +23,9 @@ given (plus key parameters and definitions), if
 \code{0} no output is printed on the console.}
 }
 \value{
-\item{w}{Cohen's w effect size. It can be any of Cohen's W, Phi
-coefficient, Cramer's V. Phi coefficient is defined as
-\code{sqrt(X2 / n)} and Cramer's V is defined as
-\code{sqrt(X2 / (n * v))} where \code{v} is
-\code{min(nrow - 1, ncol - 1)} and X2 is the chi-square
-statistic.}
+\item{w}{Cohen's w effect size, defined as \code{sqrt(X2 / n)} where X2
+is the chi-square statistic and \code{n} is the total sample
+size.}
 \item{df}{degrees of freedom.}
 }
 \description{
